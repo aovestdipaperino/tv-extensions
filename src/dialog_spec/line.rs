@@ -2,12 +2,12 @@
 
 //! A rule across a dialog: a row or column of line-drawing characters.
 
+use super::spec::LineStyle;
 use turbo_vision::core::draw::DrawBuffer;
 use turbo_vision::core::event::Event;
 use turbo_vision::core::geometry::Rect;
 use turbo_vision::core::palette::{STATIC_TEXT_NORMAL, TvColor};
 use turbo_vision::terminal::Terminal;
-use super::spec::LineStyle;
 use turbo_vision::views::view::{View, ViewCore, write_line_to_terminal};
 
 /// A row, a column, or a rectangle of line characters, drawn across the

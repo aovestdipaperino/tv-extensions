@@ -43,8 +43,54 @@ impl Text {
 /// Each row is the column it starts at and its characters.
 #[must_use]
 pub fn layout(text: &str, width: usize, height: usize) -> Vec<(usize, String)> {
-    let _ = (text, width, height);
-    Vec::new()
+    // The original's names: `s`, `l`, `p`, `i` and `j` are `chars`, `len`,
+    // `pos`, `first` and `cut`.
+    let chars: Vec<char> = text.chars().collect();
+    let len = chars.len();
+    let mut pos = 0;
+    let mut center = false;
+    let mut rows = Vec::new();
+    for _ in 0..height {
+        if pos >= len {
+            rows.push((0, String::new()));
+            continue;
+        }
+        if chars[pos] == CENTRE {
+            center = true;
+            pos += 1;
+        }
+        let first = pos;
+        let mut cut;
+        loop {
+            cut = pos;
+            while pos < len && chars[pos] == ' ' {
+                pos += 1;
+            }
+            while pos < len && chars[pos] != ' ' && chars[pos] != '\n' {
+                pos += 1;
+            }
+            if !(pos < len && pos < first + width && chars[pos] != '\n') {
+                break;
+            }
+        }
+        if pos > first + width {
+            pos = if cut > first { cut } else { first + width };
+        }
+        let start = if center {
+            (width + first).saturating_sub(pos) / 2
+        } else {
+            0
+        };
+        rows.push((start, chars[first..pos].iter().collect()));
+        while pos < len && chars[pos] == ' ' {
+            pos += 1;
+        }
+        if pos < len && chars[pos] == '\n' {
+            center = false;
+            pos += 1;
+        }
+    }
+    rows
 }
 
 impl View for Text {

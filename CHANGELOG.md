@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- `classic::text`: `Text`, `layout` and `CENTRE`, Turbo Vision 2.0's
+  `TStaticText::draw` (word wrapping, `\n` line breaks, `\x03` centring).
+  Starts the `classic` module for the 2.0 look and accessories.
+
 ## [0.5.0] - 2026-11-27
 
 Requires turbo-vision 4.2.0, the first release with the `i18n` module.

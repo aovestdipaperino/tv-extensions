@@ -185,12 +185,12 @@
 //!   `Dialog`; add views of your own to it.
 
 mod line;
-mod tint;
 mod runtime;
 mod spec;
+mod tint;
 
 pub use runtime::{ActionContext, Answer, Errors, Flow, JsonDialog};
 pub use spec::{
-    Align, Color, ColumnSpec, Control, DialogSpec, Item, Kind, LineStyle, MAX_CLUSTER_ITEMS, PageSpec,
-    SpecError, TreeNode, VERSION, ValidatorSpec,
+    Align, Color, ColumnSpec, Control, DialogSpec, Item, Kind, LineStyle, MAX_CLUSTER_ITEMS,
+    PageSpec, SpecError, TreeNode, VERSION, ValidatorSpec,
 };
