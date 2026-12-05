@@ -149,10 +149,10 @@ fn run(events: Vec<Event>) -> (CommandId, Vec<Frame>) {
     (result, frames)
 }
 
-/// Dialog at (20, 2), button at (4, 7): column 24; the row is found by
-/// searching, as it depends on the desktop's first row.
-const BACK_X: i16 = 24;
-const NEXT_X: i16 = 37;
+/// Dialog at (20, 2), button at (4, 7) inside its frame: column 25; the row
+/// is found by searching, as it depends on the desktop's first row.
+const BACK_X: i16 = 25;
+const NEXT_X: i16 = 38;
 
 /// The first frame with the buttons drawn, and the buttons' top row.
 fn first_with_buttons(frames: &[Frame]) -> (&Frame, i16) {
@@ -172,10 +172,10 @@ fn a_button_is_a_raised_box_with_its_label_in_the_middle() {
     let (frame, top) = first_with_buttons(&frames);
 
     assert_eq!(text(frame, top, BACK_X, BACK_X + 12), "┌──────────┐");
-    assert_eq!(text(frame, top + 1, BACK_X, BACK_X + 12), "│< Back    │");
+    assert_eq!(text(frame, top + 1, BACK_X, BACK_X + 12), "│  < Back  │");
     assert_eq!(text(frame, top + 2, BACK_X, BACK_X + 12), "└──────────┘");
     assert_eq!(text(frame, top, NEXT_X, NEXT_X + 12), "┌──────────┐");
-    assert_eq!(text(frame, top + 1, NEXT_X, NEXT_X + 12), "│ Next >   │");
+    assert_eq!(text(frame, top + 1, NEXT_X, NEXT_X + 12), "│  Next >  │");
     assert_eq!(text(frame, top + 2, NEXT_X, NEXT_X + 12), "└──────────┘");
     // No shadow beside: the column between the buttons stays blank.
     for y in top..top + 3 {
@@ -199,11 +199,11 @@ fn the_default_button_s_label_is_white_and_the_others_black_and_yellow() {
     let (_, frames) = run(vec![Event::keyboard(KB_ESC)]);
     let (frame, top) = first_with_buttons(&frames);
     // "< Back": '<' plain, 'B' its shortcut.
-    assert_eq!(attr(frame, BACK_X + 1, top + 1), BLACK);
-    assert_eq!(attr(frame, BACK_X + 3, top + 1), YELLOW);
+    assert_eq!(attr(frame, BACK_X + 3, top + 1), BLACK);
+    assert_eq!(attr(frame, BACK_X + 5, top + 1), YELLOW);
     // "Next >", the default: all white, shortcut included.
-    assert_eq!(attr(frame, NEXT_X + 2, top + 1), WHITE);
     assert_eq!(attr(frame, NEXT_X + 3, top + 1), WHITE);
+    assert_eq!(attr(frame, NEXT_X + 4, top + 1), WHITE);
 }
 
 #[test]
@@ -217,9 +217,9 @@ fn the_focused_button_has_a_double_box() {
         .find(|frame| text(frame, top, BACK_X, BACK_X + 1) == "╔")
         .expect("a frame with the first button focused");
     assert_eq!(text(frame, top, BACK_X, BACK_X + 12), "╔══════════╗");
-    assert_eq!(text(frame, top + 1, BACK_X, BACK_X + 12), "║< Back    ║");
+    assert_eq!(text(frame, top + 1, BACK_X, BACK_X + 12), "║  < Back  ║");
     assert_eq!(text(frame, top + 2, BACK_X, BACK_X + 12), "╚══════════╝");
-    assert_eq!(attr(frame, BACK_X + 3, top + 1), WHITE);
+    assert_eq!(attr(frame, BACK_X + 5, top + 1), WHITE);
     assert_eq!(text(frame, top, NEXT_X, NEXT_X + 1), "┌");
 }
 

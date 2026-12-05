@@ -7,6 +7,8 @@
 - `classic::text`: `Text`, `layout` and `CENTRE`, Turbo Vision 2.0's
   `TStaticText::draw` (word wrapping, `\n` line breaks, `\x03` centring).
   Starts the `classic` module for the 2.0 look and accessories.
+- `classic::button3d`: `Button3D`, Turbo Vision 2.0's raised `T3DButton`
+  (three rows, light and dark edges, double box when focused, no shadow).
 
 ## [0.5.0] - 2026-11-27
 
