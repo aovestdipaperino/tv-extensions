@@ -132,7 +132,7 @@ let fruit_field = AutoCompleteBuilder::new()
 
 ## Classic components
 
-Turbo Vision 2.0's own look and accessories for applications that want the original's behaviour: `messageBox` and `inputBox`, the raised `T3DButton`, `TStaticText` layout, the calculator, the calendar, the exploding box and a screen saver. Always available, no feature flag; the calendar needs `chrono`, on by default. [docs/classic.md](docs/classic.md) has the rest, and `cargo run --example classic --features native,chrono` opens each from a menu.
+The Turbo Vision 2.0 look and accessories for applications that want the original's behaviour: `messageBox` and `inputBox`, `TStaticText` layout, the calculator and the demo's calendar (modified to select the day after today), plus add-on classes in the 2.0 style (the raised `T3DButton` and the exploding `TExplodeDialog`) and a screen saver that was an application's own. Always available, no feature flag; the calendar needs `chrono`, on by default. [docs/classic.md](docs/classic.md) has the rest, and `cargo run --example classic --features native,chrono` opens each from a menu.
 
 ## Dialog designer and JSON dialogs (feature `dialog`)
 

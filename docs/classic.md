@@ -27,7 +27,9 @@ let text = Text::new(Rect::new(2, 2, 36, 6), &format!("{CENTRE}Title\n\nBody tex
 
 ## 3D button
 
-`classic::button3d::Button3D` is `T3DButton`: three rows high, with light and
+`classic::button3d::Button3D` is `T3DButton` (`t3dbutt.cpp`), an add-on
+class in the Turbo Vision 2.0 style rather than part of Borland's library:
+three rows high, with light and
 dark edges that make it look raised, a double box when focused, and no
 shadow.
 
@@ -41,11 +43,13 @@ let ok = Button3D::new(Rect::new(14, 6, 24, 9), "OK", CM_OK, true);
 
 ## Message box and input box
 
-`classic::msgbox` has `messageBox` and `inputBox`. They differ from core's:
+`classic::msgbox` has `message_box` and `input_box`, the originals'
+`messageBox` and `inputBox`. They differ from core's:
 the text starts on the second row, the buttons are ten columns wide on the
 third row from the bottom, and no button is the default, so Enter presses the
-focused one. `message_box` is 40 by 9 and grows for longer text; `input_box`
-is 60 by 8.
+focused one, except in `input_box`, which makes OK the default. `message_box`
+is 40 by 9 and grows for longer text; `input_box` is 60 by 8. `Buttons` has
+the presets `OK`, `YES_NO`, `OK_CANCEL` and `YES_NO_CANCEL`.
 
 ```rust,ignore
 use tv_extensions::classic::msgbox::{Buttons, Kind, input_box, message_box};
@@ -59,7 +63,8 @@ rectangle in the middle of the desktop.
 
 ## Exploding box
 
-`classic::explode::exploding` is `TExplodeDialog`: the box grows from a 4 by
+`classic::explode::exploding` is `TExplodeDialog` (`texpdlg.cpp`), another
+add-on class in the 2.0 style: the box grows from a 4 by
 2 box in its middle, you run it, and it shrinks back when it closes.
 `set_explode_delay` changes the pause between frames (10 ms by default; zero
 turns the effect into a jump).
@@ -92,7 +97,8 @@ with_backdrop(&mut app, |app| message_box(app, "Saved", Kind::Information, Butto
 
 `run_calculator` opens `TCalculator`, the accessory with twenty buttons, a
 six-decimal display and "Error" until C is pressed, at the right of the
-desktop. `Calc` is the same engine without a view. It closes with Esc.
+desktop. `Calc` is the same engine without a view. It closes with Esc, and
+its "←" button deletes the last digit, as the original's did.
 
 ```rust,ignore
 tv_extensions::classic::calculator::run_calculator(&mut app);
@@ -100,7 +106,8 @@ tv_extensions::classic::calculator::run_calculator(&mut app);
 
 ## Calendar (feature `chrono`)
 
-`run_calendar` opens `TCalendarWindow`: PgUp and PgDn (or the arrows in the
+`run_calendar` opens the calendar of the Turbo Vision 2.0 demo, modified to
+select the day after today: PgUp and PgDn (or the arrows in the
 title) change the month, the day after today is selected first, and Enter or
 a double click returns the day chosen. Month lengths follow the Gregorian
 rule, where the original treated every fourth year as a leap year.
@@ -114,10 +121,12 @@ if let Some(day) = tv_extensions::classic::calendar::run_calendar(&mut app, toda
 
 ## Screen saver
 
-`run_screen_saver` is the original's saver: boxes holding your text appear in
+`run_screen_saver` is a saver that was an application's own, not part of
+Turbo Vision 2.0: boxes holding your text appear in
 random colours at random places until a key is pressed, which is swallowed.
 When to start it is yours; call it from an idle handler after your delay
-without input.
+without input. Under a host-driven application it returns at once, as no
+nested event loop can run there.
 
 ```rust,ignore
 tv_extensions::classic::screen_saver::run_screen_saver(&mut app, "Classic demo");

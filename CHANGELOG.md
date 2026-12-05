@@ -4,34 +4,38 @@
 
 ### Added
 
+- `classic::text`: `Text`, `layout` and `CENTRE`, Turbo Vision 2.0's
+  `TStaticText::draw` (word wrapping, `\n` line breaks, `\x03` centring).
+  Starts the `classic` module for the 2.0 look and accessories.
+- `classic::button3d`: `Button3D`, the raised `T3DButton` (`t3dbutt.cpp`, an
+  add-on class in the 2.0 style; three rows, light and dark edges, double box
+  when focused, no shadow).
+- `classic::msgbox`: `message_box`, `message_box_rect` and `input_box`, Turbo
+  Vision 2.0's boxes (40 by 9 and 60 by 8, buttons on the third row from the
+  bottom, no default button except OK in `input_box`), with turbo-vision's
+  translated titles and button labels. `Buttons` has the presets `OK`,
+  `YES_NO`, `OK_CANCEL` and `YES_NO_CANCEL`.
+- `classic::explode`: `exploding`, `explode_steps`, `implode_steps` and
+  `set_explode_delay`, `TExplodeDialog` (`texpdlg.cpp`, an add-on class in the
+  2.0 style; the box grows from a 4 by 2 box in its middle and shrinks back on
+  close, also for boxes smaller than that).
+- `classic::backdrop`: `with_backdrop`, a still copy of the screen kept on the
+  desktop while a box opens over a dialog, removed again even on a panic.
+- `classic::calculator`: `run_calculator` and `Calc`, Turbo Vision 2.0's
+  calculator accessory (twenty buttons, six-decimal display, "Error" until C,
+  the "←" button as Backspace), translated into English, Spanish and Catalan.
+- `classic::calendar` (feature `chrono`): `run_calendar`, `Month` and `Action`,
+  the Turbo Vision 2.0 demo's calendar, modified to select the day after today
+  (month keys); Enter or a double click on a day returns it. Month lengths use
+  the Gregorian rule, unlike the original's every-fourth-year leap years.
+- `classic::screen_saver`: `run_screen_saver`, an application's own saver, not
+  part of Turbo Vision 2.0: boxes holding your text in random colours at random
+  places until a key is pressed (swallowed); the idle delay is the caller's.
+  It returns at once under a host-driven application.
 - `docs/classic.md` and `examples/classic.rs`: the classic components described
   with their Turbo Vision 2.0 originals, and a menu-driven demo opening the
   message box, input box, calculator, calendar, exploding about box and
   screen saver.
-- `classic::screen_saver`: `run_screen_saver`, boxes holding your text in random
-  colours at random places until a key is pressed (swallowed); the idle delay
-  is the caller's.
-- `classic::text`: `Text`, `layout` and `CENTRE`, Turbo Vision 2.0's
-  `TStaticText::draw` (word wrapping, `\n` line breaks, `\x03` centring).
-  Starts the `classic` module for the 2.0 look and accessories.
-- `classic::button3d`: `Button3D`, Turbo Vision 2.0's raised `T3DButton`
-  (three rows, light and dark edges, double box when focused, no shadow).
-- `classic::msgbox`: `message_box`, `message_box_rect` and `input_box`, Turbo
-  Vision 2.0's boxes (40 by 9 and 60 by 8, buttons on the third row from the
-  bottom, no default button), with turbo-vision's translated titles and
-  button labels.
-- `classic::explode`: `exploding`, `explode_steps`, `implode_steps` and
-  `set_explode_delay`, Turbo Vision 2.0's `TExplodeDialog` (the box grows from
-  a 4 by 2 box in its middle and shrinks back on close).
-- `classic::backdrop`: `with_backdrop`, a still copy of the screen kept on the
-  desktop while a box opens over a dialog, removed again even on a panic.
-- `classic::calculator`: `run_calculator` and `Calc`, Turbo Vision 2.0's
-  calculator accessory (twenty buttons, six-decimal display, "Error" until C),
-  translated into English, Spanish and Catalan.
-- `classic::calendar` (feature `chrono`): `run_calendar`, `Month` and `Action`,
-  Turbo Vision 2.0's calendar accessory (month keys, selection from the day
-  after today); Enter or a double click returns the chosen day. Month lengths
-  use the Gregorian rule, unlike the original's every-fourth-year leap years.
 
 ## [0.5.0] - 2026-11-27
 
