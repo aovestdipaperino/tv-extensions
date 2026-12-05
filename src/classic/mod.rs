@@ -10,7 +10,10 @@
 //! - [`text`]: static text laid out as the original's `TStaticText`, with
 //!   word wrapping, `\n` line breaks and `\x03` centring.
 //!
+//! - [`button3d`]: the raised three-row button, `T3DButton`.
+//!
 //! Later submodules add the classic message box, calculator and calendar
 //! accessories.
 
+pub mod button3d;
 pub mod text;
