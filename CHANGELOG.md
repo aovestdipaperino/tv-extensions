@@ -4,6 +4,9 @@
 
 ### Added
 
+- `classic::screen_saver`: `run_screen_saver`, boxes holding your text in random
+  colours at random places until a key is pressed (swallowed); the idle delay
+  is the caller's.
 - `classic::text`: `Text`, `layout` and `CENTRE`, Turbo Vision 2.0's
   `TStaticText::draw` (word wrapping, `\n` line breaks, `\x03` centring).
   Starts the `classic` module for the 2.0 look and accessories.
