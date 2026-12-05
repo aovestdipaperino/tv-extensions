@@ -19,6 +19,7 @@
 
 pub mod backdrop;
 pub mod button3d;
+pub mod calculator;
 pub mod explode;
 pub mod msgbox;
 pub mod text;
