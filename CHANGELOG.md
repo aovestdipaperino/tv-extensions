@@ -21,6 +21,10 @@
 - `classic::calculator`: `run_calculator` and `Calc`, Turbo Vision 2.0's
   calculator accessory (twenty buttons, six-decimal display, "Error" until C),
   translated into English, Spanish and Catalan.
+- `classic::calendar` (feature `chrono`): `run_calendar`, `Month` and `Action`,
+  Turbo Vision 2.0's calendar accessory (month keys, selection from the day
+  after today); Enter or a double click returns the chosen day. Month lengths
+  use the Gregorian rule, unlike the original's every-fourth-year leap years.
 
 ## [0.5.0] - 2026-11-27
 

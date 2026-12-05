@@ -13,13 +13,17 @@
 //!   dialog.
 //! - [`button3d`]: the raised three-row button, `T3DButton`.
 //! - [`calculator`]: the four-function calculator dialog, `run_calculator`.
+//! - `calendar` (feature `chrono`): the calendar dialog, `run_calendar`, which
+//!   returns the day chosen.
 //! - [`explode`]: the box that grows open and shrinks closed, `TExplodeDialog`.
 //!
-//! Later submodules add the classic message box and calendar accessories.
+//! Later submodules add the classic message box.
 
 pub mod backdrop;
 pub mod button3d;
 pub mod calculator;
+#[cfg(feature = "chrono")]
+pub mod calendar;
 pub mod explode;
 pub mod msgbox;
 pub mod text;
