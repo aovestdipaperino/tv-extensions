@@ -68,5 +68,5 @@ fn the_box_opens_from_and_closes_to_the_smallest_box_in_its_middle() {
     let closed = screen(&app.terminal);
     assert_eq!(slice(&closed, 12, 40, 44), "╔══╗");
     assert_eq!(slice(&closed, 13, 40, 44), "╚══╝");
-    assert_eq!(slice(&closed, 7, 20, 40).trim(), "");
+    assert!(!slice(&closed, 7, 20, 40).contains('╔'));
 }

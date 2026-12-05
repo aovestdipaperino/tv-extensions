@@ -45,10 +45,9 @@ fn smallest(bounds: Rect) -> Rect {
 /// The sizes the box takes while it opens, the last being `bounds`.
 #[must_use]
 pub fn explode_steps(bounds: Rect) -> Vec<Rect> {
-    let _ = smallest(bounds);
-    let mut r = bounds;
+    let mut r = smallest(bounds);
     let mut steps = Vec::new();
-    while false {
+    while r != bounds {
         steps.push(r);
         if r.a.x > bounds.a.x {
             r.a.x -= 1;
@@ -70,10 +69,10 @@ pub fn explode_steps(bounds: Rect) -> Vec<Rect> {
 /// The sizes the box takes while it closes, from `bounds` to the smallest.
 #[must_use]
 pub fn implode_steps(bounds: Rect) -> Vec<Rect> {
-    let target = bounds;
+    let target = smallest(bounds);
     let mut r = bounds;
     let mut steps = Vec::new();
-    while false {
+    while r != target {
         steps.push(r);
         if r.a.x < target.a.x {
             r.a.x += 1;
@@ -142,10 +141,15 @@ pub fn exploding<R>(
     build: &dyn Fn(&mut Dialog),
     run: impl FnOnce(&mut Application, &mut Dialog) -> R,
 ) -> R {
-    let _ = (snapshot, animate);
+    app.draw();
+    let screen = snapshot(app);
+    animate(app, &screen, &explode_steps(bounds), title, build);
     let mut dialog = Dialog::new(bounds, title);
     build(&mut dialog);
-    run(app, &mut dialog)
+    let result = run(app, &mut dialog);
+    animate(app, &screen, &implode_steps(bounds), title, build);
+    app.needs_redraw();
+    result
 }
 
 #[cfg(test)]
