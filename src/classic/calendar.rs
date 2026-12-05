@@ -1,6 +1,7 @@
 // (C) 2026 - Enzo Lombardi
 
-//! The calendar accessory, as Turbo Vision 2.0's demo had it.
+//! The calendar accessory of Turbo Vision 2.0's demo, modified to select the
+//! day after today.
 //!
 //! [`Month`] is the month shown and the selected day, with no screen.
 //! [`run_calendar`] runs the dialog: `+` or `PgDn` and the ▲ show the next
@@ -8,9 +9,10 @@
 //! selected day within the month, and Enter or a double click chooses the
 //! selected day. Esc or the close box chooses nothing.
 //!
-//! As in the original, the selection starts on the day after today, today is
-//! shown in its own colour, and the selection keeps its day number when the
-//! month changes. A selected day past the end of the month chooses nothing.
+//! As in the modified calendar, the selection starts on the day after today,
+//! today is shown in its own colour, and the selection keeps its day number
+//! when the month changes. A selected day past the end of the month chooses
+//! nothing.
 //!
 //! Month lengths come from `chrono`, so leap years follow the Gregorian
 //! rule. The original treated every fourth year as a leap year, which
@@ -198,8 +200,9 @@ impl Month {
             && i32::try_from(self.today.day()).is_ok_and(|d| d == day)
     }
 
-    /// Answers a key (the original `handleEvent`); `None` for keys the
-    /// calendar leaves to the dialog.
+    /// Answers a key (the original `handleEvent`).
+    ///
+    /// It returns `None` for keys the calendar leaves to the dialog.
     pub fn key(&mut self, key_code: u16, ch: Option<char>) -> Option<Action> {
         let days = self.days();
         match (key_code, ch) {
@@ -235,8 +238,8 @@ impl Month {
         Some(Action::None)
     }
 
-    /// Answers a click at `(x, y)` inside the view; a double click also
-    /// chooses the selected day.
+    /// Answers a click at `(x, y)` inside the view; a double click on a day
+    /// also chooses it, but not one on an arrow, the headings or a blank.
     pub fn click(&mut self, x: i16, y: i16, double: bool) -> Action {
         if y == 0 && x == NEXT_COLUMN {
             self.next();
@@ -245,10 +248,15 @@ impl Month {
         }
         let day =
             i32::from(x / 3) + i32::from(y - 2) * 7 + 1 - day_of_week(1, self.month, self.year);
-        if day > 0 && day <= self.days() && x % 3 != 2 {
+        let on_a_day = y >= 2 && day > 0 && day <= self.days() && x % 3 != 2;
+        if on_a_day {
             self.selected = day;
         }
-        if double { self.choose() } else { Action::None }
+        if double && on_a_day {
+            self.choose()
+        } else {
+            Action::None
+        }
     }
 
     /// Chooses the selected day, if it is a real date.
@@ -525,5 +533,17 @@ mod tests {
         month.click(PREVIOUS_COLUMN, 0, false);
         month.click(PREVIOUS_COLUMN, 0, false);
         assert_eq!((month.year, month.month), (1996, 11));
+    }
+
+    #[test]
+    fn a_double_click_chooses_only_on_a_day() {
+        let mut month = Month::new(date(1996, 12, 5));
+        assert_eq!(month.click(NEXT_COLUMN, 0, true), Action::None);
+        assert_eq!((month.year, month.month), (1997, 1));
+        assert_eq!(month.click(PREVIOUS_COLUMN, 0, true), Action::None);
+        assert_eq!(month.click(3, 1, true), Action::None);
+        assert_eq!(month.click(2, 2, true), Action::None);
+        assert_eq!(month.click(5, 3, true), Action::None);
+        assert_eq!(month.click(4, 3, true), Action::Choose(date(1996, 12, 9)));
     }
 }

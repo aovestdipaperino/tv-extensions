@@ -7,8 +7,9 @@
 //! which takes the keys. The arrows move the window to fixed places, as the
 //! original's did, and Esc closes it.
 //!
-//! The "←" button does nothing: it sends Esc's character, which the original's
-//! `calcKey` ignored. Backspace on the keyboard deletes the last digit.
+//! The "←" button sends Esc's character, which the original's `calcKey` took
+//! as Backspace and deletes the last digit, as Backspace on the keyboard
+//! does. Esc on the keyboard still closes the dialog.
 //!
 //! The original refused to open a second calculator while one was showing.
 //! This port keeps no such guard: a modal dialog already blocks its caller, so
@@ -39,7 +40,8 @@ const DISPLAY_LEN: usize = 25;
 const MAX_DIGITS: usize = 15;
 
 /// The button titles, row by row (`keyChar`). The second sends Esc's
-/// character, the fourth is the original's ± (CP437 0xF1).
+/// character, which `Calc::key` takes as Backspace; the fourth is the
+/// original's ± (CP437 0xF1).
 const KEYS: [&str; 20] = [
     "C", "←", "%", "±", "7", "8", "9", "/", "4", "5", "6", "*", "1", "2", "3", "-", "0", ".", "=",
     "+",
@@ -96,17 +98,20 @@ impl Calc {
         }
     }
 
-    /// The display's text: the sign (`-` or a blank) and the number, such
-    /// as `" 12.5"`, `"-3"` or `" Error"`.
+    /// The display's text, such as `" 12.5"`, `"-3"` or `" Error"`.
+    ///
+    /// It is the sign (`-` or a blank) and the number.
     #[must_use]
     pub fn display(&self) -> String {
         let sign = if self.negative { '-' } else { ' ' };
         format!("{sign}{}", self.number)
     }
 
-    /// Presses a key (`calcKey`): a digit, `.`, Backspace (`'\u{8}'`), `_`
-    /// or `±` (change sign), `+ - * / = %`, Enter (`'\r'`) or `C`
-    /// (clear). Other keys do nothing.
+    /// Presses a key (`calcKey`).
+    ///
+    /// The keys are a digit, `.`, Backspace (`'\u{8}'`) or Esc's character
+    /// (`'\u{1b}'`), `_` or `±` (change sign), `+ - * / = %`, Enter
+    /// (`'\r'`) and `C` (clear). Other keys do nothing.
     pub fn key(&mut self, key: char) {
         let key = key.to_ascii_uppercase();
         if self.status == Status::Error && key != 'C' {
@@ -128,7 +133,7 @@ impl Calc {
                     self.number.push('.');
                 }
             }
-            '\u{8}' => {
+            '\u{8}' | '\u{1b}' => {
                 self.check_first();
                 if self.number.len() == 1 {
                     "0".clone_into(&mut self.number);
@@ -465,8 +470,9 @@ mod tests {
     }
 
     #[test]
-    fn escape_and_other_keys_do_nothing() {
-        assert_eq!(pressed("12\u{1b}x"), " 12");
+    fn the_arrow_button_deletes_the_last_digit_and_other_keys_do_nothing() {
+        assert_eq!(pressed("12\u{1b}x"), " 1");
+        assert_eq!(pressed("1\u{1b}"), " 0");
     }
 
     #[test]

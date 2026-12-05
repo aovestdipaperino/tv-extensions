@@ -1,7 +1,9 @@
 // (C) 2026 - Enzo Lombardi
 
-//! A still picture of the screen behind a nested box, so a box opened
-//! from inside a dialog shows over that dialog, as in the original.
+//! A still picture of the screen behind a nested box.
+//!
+//! It makes a box opened from inside a dialog show over that dialog, as in
+//! the original.
 //!
 //! A modal loop draws the desktop and then its own view. A dialog run with
 //! turbo-vision's modal run is not on the desktop, so a box it opens would

@@ -171,6 +171,24 @@ mod tests {
     ];
 
     #[test]
+    fn calendar_month_names_and_weekdays_fit_their_columns() {
+        for locale in LOCALES {
+            let source = built_in_source(locale).unwrap();
+            for line in source.lines() {
+                let Some((id, value)) = line.split_once(" = ") else {
+                    continue;
+                };
+                let width = value.chars().count();
+                if id.starts_with("tvx-classic-calendar-month-") {
+                    assert!(width <= 9, "{locale} {id}: {value:?}");
+                } else if id.starts_with("tvx-classic-calendar-day-") {
+                    assert_eq!(width, 2, "{locale} {id}: {value:?}");
+                }
+            }
+        }
+    }
+
+    #[test]
     fn hot_keys_do_not_clash_within_a_menu_or_dialog() {
         for locale in LOCALES {
             let problems = check_hot_key_groups(&with_buttons(locale), GROUPS);

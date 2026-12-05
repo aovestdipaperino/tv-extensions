@@ -91,7 +91,7 @@ tvx-csv-column-fixed = la columna # és fixa
 tvx-csv-columns-fixed = les columnes d'aquesta taula són fixes
 tvx-csv-grid-stays = aquesta taula es manté a { $name }
 
-## Classic components
+## Components clàssics
 
 tvx-classic-calculator-title = Calculadora
 tvx-classic-calculator-error = Error

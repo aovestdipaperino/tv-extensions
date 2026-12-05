@@ -48,8 +48,9 @@ impl Kind {
     }
 }
 
-/// The buttons a box shows, in the original's order: Yes, No, OK, Cancel
-/// (`mfYesButton` .. `mfCancelButton`).
+/// The buttons a box shows (`mfYesButton` .. `mfCancelButton`).
+///
+/// They come in the original's order: Yes, No, OK, Cancel.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 #[expect(
     clippy::struct_excessive_bools,
@@ -85,6 +86,19 @@ impl Buttons {
         no: true,
         ..Self::NONE
     };
+    /// OK and Cancel (`mfOKCancel`).
+    pub const OK_CANCEL: Self = Self {
+        ok: true,
+        cancel: true,
+        ..Self::NONE
+    };
+    /// Yes, No and Cancel (`mfYesNoCancel`).
+    pub const YES_NO_CANCEL: Self = Self {
+        yes: true,
+        no: true,
+        cancel: true,
+        ..Self::NONE
+    };
 
     /// The chosen buttons as (title, command).
     fn list(self) -> Vec<(String, CommandId)> {
@@ -108,8 +122,9 @@ const INPUT_SIZE: (i16, i16) = (60, 8);
 /// A message box button's size.
 const BUTTON_SIZE: (i16, i16) = (10, 2);
 
-/// `width` by `height` in the middle of the desktop, as the original
-/// centred its boxes there.
+/// A `width` by `height` box in the middle of the desktop.
+///
+/// The original centred its boxes there.
 #[must_use]
 pub fn centered(app: &Application, width: i16, height: i16) -> Rect {
     let desktop = app.desktop.bounds();
@@ -199,6 +214,16 @@ fn message_dialog(bounds: Rect, text: &str, kind: Kind, buttons: Buttons) -> Dia
     dialog
 }
 
+/// The column just past an input field that starts at `x` and takes `limit`
+/// characters, cut at the box's right margin; huge limits cannot overflow.
+fn field_right(x: i16, limit: usize, width: i16) -> i16 {
+    let limit_cols = i16::try_from(limit).unwrap_or(i16::MAX);
+    x.saturating_add(limit_cols)
+        .saturating_add(2)
+        .min(width - 3)
+        - 1
+}
+
 /// `inputBox`: a 60 by 8 box in the middle of the desktop.
 ///
 /// It has a labelled field of at most `limit` characters, offering `text`.
@@ -215,12 +240,8 @@ pub fn input_box(
     let mut dialog = Dialog::new(bounds, title);
     // The label's width as `strlen`, the `~` markers included.
     let label_len = i16::try_from(label.chars().count()).unwrap_or(0);
-    let limit_cols = i16::try_from(limit).unwrap_or(i16::MAX - 8);
-    let x = 4 + label_len;
-    let mut field = InputLine::new(
-        Rect::new(x - 1, 1, (x + limit_cols + 2).min(width - 3) - 1, 2),
-        limit,
-    );
+    let x = 4_i16.saturating_add(label_len);
+    let mut field = InputLine::new(Rect::new(x - 1, 1, field_right(x, limit, width), 2), limit);
     field.set_text(text);
     let field = dialog.add_typed(field);
     let mut caption = Label::new(Rect::new(1, 1, 2 + label_len, 2), label);
@@ -256,6 +277,21 @@ mod tests {
         let commands: Vec<CommandId> = all.list().iter().map(|(_, c)| *c).collect();
         assert_eq!(commands, [CM_YES, CM_NO, CM_OK, CM_CANCEL]);
         assert_eq!(Buttons::NONE.list().len(), 0);
+    }
+
+    #[test]
+    fn the_original_presets_pick_their_buttons() {
+        let commands =
+            |b: Buttons| -> Vec<CommandId> { b.list().iter().map(|(_, c)| *c).collect() };
+        assert_eq!(commands(Buttons::OK_CANCEL), [CM_OK, CM_CANCEL]);
+        assert_eq!(commands(Buttons::YES_NO_CANCEL), [CM_YES, CM_NO, CM_CANCEL]);
+    }
+
+    #[test]
+    fn a_huge_input_limit_does_not_overflow() {
+        assert_eq!(field_right(10, usize::MAX, 60), 56);
+        assert_eq!(field_right(i16::MAX, usize::MAX, 60), 56);
+        assert_eq!(field_right(10, 5, 60), 16);
     }
 
     #[test]

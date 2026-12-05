@@ -1,6 +1,9 @@
 // (C) 2026 - Enzo Lombardi
 
-//! Turbo Vision 2.0's opening and closing effect for boxes, `TExplodeDialog`.
+//! The opening and closing effect for boxes, `TExplodeDialog` (`texpdlg.cpp`).
+//!
+//! `TExplodeDialog` is an add-on class written in the style of Turbo Vision
+//! 2.0, not part of Borland's library itself.
 //!
 //! The box grows from a small box in its middle, one cell on every side at a
 //! time, and shrinks back when it closes. The original drew each size as
@@ -35,11 +38,15 @@ pub fn explode_delay() -> Duration {
     DELAY.with(StdCell::get)
 }
 
-/// The smallest box: four columns by two rows from the middle of `bounds`.
+/// The smallest box: four columns by two rows from the middle of `bounds`,
+/// cut down and moved back inside `bounds` when it is narrower than seven
+/// columns or shorter than three rows, so both effects always end.
 fn smallest(bounds: Rect) -> Rect {
-    let x = bounds.a.x + bounds.width() / 2;
-    let y = bounds.a.y + bounds.height() / 2;
-    Rect::new(x, y, x + 4, y + 2)
+    let width = bounds.width().clamp(0, 4);
+    let height = bounds.height().clamp(0, 2);
+    let x = (bounds.a.x + bounds.width() / 2).min(bounds.b.x - width);
+    let y = (bounds.a.y + bounds.height() / 2).min(bounds.b.y - height);
+    Rect::new(x, y, x + width, y + height)
 }
 
 /// The sizes the box takes while it opens, the last being `bounds`.
@@ -175,5 +182,25 @@ mod tests {
         let steps = implode_steps(bounds);
         assert_eq!(steps[0], bounds);
         assert_eq!(*steps.last().unwrap(), Rect::new(38, 12, 42, 14));
+    }
+
+    #[test]
+    fn small_boxes_open_and_close_in_a_finite_number_of_steps() {
+        for bounds in [Rect::new(5, 5, 11, 7), Rect::new(5, 5, 6, 6)] {
+            let open = explode_steps(bounds);
+            assert_eq!(*open.last().unwrap(), bounds);
+            assert!(open.len() <= 8, "{open:?}");
+            let close = implode_steps(bounds);
+            assert_eq!(close[0], bounds);
+            assert!(close.len() <= 8, "{close:?}");
+            assert_eq!(*close.last().unwrap(), smallest(bounds));
+            let inside = |r: &Rect| {
+                r.a.x >= bounds.a.x
+                    && r.a.y >= bounds.a.y
+                    && r.b.x <= bounds.b.x
+                    && r.b.y <= bounds.b.y
+            };
+            assert!(open.iter().chain(&close).all(inside));
+        }
     }
 }

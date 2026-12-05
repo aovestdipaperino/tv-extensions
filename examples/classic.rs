@@ -129,6 +129,9 @@ impl AppHandler for Demo {
 }
 
 fn main() -> turbo_vision::core::error::Result<()> {
+    // Follow the locale of the environment; the crate's own texts register
+    // themselves on first use.
+    turbo_vision::i18n::set_locale_from_env();
     let mut app = Application::new()?;
     let (width, height) = app.terminal.size();
     app.set_menu_bar(build_menu_bar(width));

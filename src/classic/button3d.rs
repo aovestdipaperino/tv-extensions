@@ -1,6 +1,9 @@
 // (C) 2026 - Enzo Lombardi
 
-//! Turbo Vision 2.0's raised button, `T3DButton`.
+//! The raised button, `T3DButton` (`t3dbutt.cpp`).
+//!
+//! `T3DButton` is an add-on class written in the style of Turbo Vision 2.0,
+//! not part of Borland's library itself.
 //!
 //! A turbo-vision [`Button`] does the work: keys, the dialog's default
 //! button, the mouse. [`Button3D`] only draws it the original's way.

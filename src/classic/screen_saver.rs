@@ -6,9 +6,11 @@
 //! colour at a random place every few hundredths of a second, until a key is
 //! pressed. The key is swallowed and the screen redrawn.
 //!
+//! The saver was an application's own, not part of Turbo Vision 2.0.
+//!
 //! Deciding when to start is up to the caller: count the time without input
 //! and call it from your idle handler once it exceeds your delay (the
-//! original waited a minute).
+//! application it comes from waited a minute).
 
 use std::time::{SystemTime, UNIX_EPOCH};
 
@@ -88,25 +90,31 @@ pub(crate) fn draw_box(terminal: &mut Terminal, x: i16, y: i16, attr: u8, text: 
 
 /// Covers the screen with boxes holding `text` until a key is pressed.
 ///
-/// Blocks, drawing a box every poll. The key is swallowed (other events are
-/// dropped) and the whole screen is redrawn afterwards. Also returns when the
-/// terminal is gone. Call it from your idle handler after your delay without
-/// input.
+/// Blocks, drawing a box before every poll, so a key already queued still
+/// shows one box. The key is swallowed (other events are dropped) and the
+/// whole screen is redrawn afterwards. Also returns when the terminal is
+/// gone. Call it from your idle handler after your delay without input.
+///
+/// A host-driven application never runs a nested event loop, so under one
+/// this returns at once and draws nothing, as `exec_view` does with
+/// `CM_CANCEL`.
 pub fn run_screen_saver(app: &mut Application, text: &str) {
+    if app.is_host_driven() {
+        return;
+    }
     let mut rng = Rng::from_clock();
     let width_of_box = box_width(text);
     loop {
-        match app.poll_event_or_quit() {
-            Some(event) if event.what == EventType::Keyboard => break,
-            Some(_) => continue,
-            None if !app.running => break,
-            None => {}
-        }
         let (width, height) = app.terminal.size();
         let (x, y, attr) = place_box(&mut rng, width, height, width_of_box);
         draw_box(&mut app.terminal, x, y, attr, text);
         // A failed flush only loses a box.
         let _ = app.terminal.flush();
+        match app.poll_event_or_quit() {
+            Some(event) if event.what == EventType::Keyboard => break,
+            Some(_) | None if app.running => {}
+            Some(_) | None => break,
+        }
     }
     app.needs_redraw();
 }

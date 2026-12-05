@@ -92,7 +92,7 @@ tvx-csv-column-fixed = la columna # es fija
 tvx-csv-columns-fixed = las columnas de esta tabla son fijas
 tvx-csv-grid-stays = esta tabla sigue en { $name }
 
-## Classic components
+## Componentes clásicos
 
 tvx-classic-calculator-title = Calculadora
 tvx-classic-calculator-error = Error
@@ -105,7 +105,7 @@ tvx-classic-calendar-month-5 = Mayo
 tvx-classic-calendar-month-6 = Junio
 tvx-classic-calendar-month-7 = Julio
 tvx-classic-calendar-month-8 = Agosto
-tvx-classic-calendar-month-9 = Septiembre
+tvx-classic-calendar-month-9 = Setiembre
 tvx-classic-calendar-month-10 = Octubre
 tvx-classic-calendar-month-11 = Noviembre
 tvx-classic-calendar-month-12 = Diciembre

@@ -17,8 +17,9 @@
 //!   reusing the framework's `MenuBox`.
 //! - [`autocomplete`]: [`AutoComplete`], a text field that filters a
 //!   suggestion list as you type.
-//! - [`classic`]: the Turbo Vision 2.0 look and accessories, such as the
-//!   original's static text layout.
+//! - [`classic`]: the Turbo Vision 2.0 look and accessories: static text
+//!   layout, a raised button, message and input boxes, a calculator, a
+//!   calendar (feature `chrono`), an exploding box and a screen saver.
 //! - [`i18n`]: translations of the texts this crate shows, through
 //!   turbo-vision's own mechanism, in English, Spanish and Catalan.
 //! - [`keys`]: key events from key names such as "ctrl-s" or "enter", the
