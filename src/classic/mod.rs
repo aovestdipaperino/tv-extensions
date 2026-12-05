@@ -16,4 +16,5 @@
 //! accessories.
 
 pub mod button3d;
+pub mod msgbox;
 pub mod text;
