@@ -29,9 +29,8 @@ let text = Text::new(Rect::new(2, 2, 36, 6), &format!("{CENTRE}Title\n\nBody tex
 
 `classic::button3d::Button3D` is `T3DButton` (`t3dbutt.cpp`), an add-on
 class in the Turbo Vision 2.0 style rather than part of Borland's library:
-three rows high, with light and
-dark edges that make it look raised, a double box when focused, and no
-shadow.
+three rows high, with light and dark edges that make it look raised, a
+double box when focused, and no shadow.
 
 ```rust
 use turbo_vision::core::command::CM_OK;

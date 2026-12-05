@@ -4,15 +4,15 @@
 //!
 //! [`Calc`] is the arithmetic, the original `calcKey` state machine, with no
 //! screen. [`run_calculator`] runs the dialog: twenty buttons and the display,
-//! which takes the keys. The arrows move the window to fixed places, as the
-//! original's did, and Esc closes it.
+//! which takes the keys. The arrows move the window to fixed places, and Esc
+//! closes it.
 //!
 //! The "←" button sends Esc's character, which the original's `calcKey` took
 //! as Backspace and deletes the last digit, as Backspace on the keyboard
 //! does. Esc on the keyboard still closes the dialog.
 //!
-//! The original refused to open a second calculator while one was showing.
-//! This port keeps no such guard: a modal dialog already blocks its caller, so
+//! The application this port comes from refused to open a second calculator
+//! while one was showing. This port keeps no such guard: a modal dialog already blocks its caller, so
 //! a program that wants the rule checks it before calling.
 
 use std::num::FpCategory;
