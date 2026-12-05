@@ -13,6 +13,9 @@
   Vision 2.0's boxes (40 by 9 and 60 by 8, buttons on the third row from the
   bottom, no default button), with turbo-vision's translated titles and
   button labels.
+- `classic::explode`: `exploding`, `explode_steps`, `implode_steps` and
+  `set_explode_delay`, Turbo Vision 2.0's `TExplodeDialog` (the box grows from
+  a 4 by 2 box in its middle and shrinks back on close).
 
 ## [0.5.0] - 2026-11-27
 
