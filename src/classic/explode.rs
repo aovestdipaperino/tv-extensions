@@ -131,6 +131,8 @@ fn animate(
     }
 }
 
+/// Runs a box with the explode and implode effect.
+///
 /// Runs the box at `bounds` titled `title`, its controls added by `build`,
 /// growing it open first and shrinking it closed after: `run` gets the
 /// full box and returns what the box answered.

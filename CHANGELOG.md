@@ -16,6 +16,8 @@
 - `classic::explode`: `exploding`, `explode_steps`, `implode_steps` and
   `set_explode_delay`, Turbo Vision 2.0's `TExplodeDialog` (the box grows from
   a 4 by 2 box in its middle and shrinks back on close).
+- `classic::backdrop`: `with_backdrop`, a still copy of the screen kept on the
+  desktop while a box opens over a dialog, removed again even on a panic.
 
 ## [0.5.0] - 2026-11-27
 

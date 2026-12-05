@@ -94,7 +94,9 @@ fn setup() -> (Application, Rc<RefCell<Vec<Frame>>>) {
     i18n::set_locale("en");
     let mut app = Application::with_terminal(test_terminal(80, 25));
     let mut outer = Dialog::new(Rect::new(1, 2, 19, 8), "Outer");
+    app.terminal.push_origin(outer.bounds().a);
     outer.draw(&mut app.terminal);
+    app.terminal.pop_origin();
     let frames = Rc::new(RefCell::new(Vec::new()));
     app.add_overlay_widget(Recorder {
         core: ViewCore::new(Rect::new(0, 0, 1, 1)),

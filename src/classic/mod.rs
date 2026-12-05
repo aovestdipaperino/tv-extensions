@@ -9,6 +9,8 @@
 //!
 //! - [`text`]: static text laid out as the original's `TStaticText`, with
 //!   word wrapping, `\n` line breaks and `\x03` centring.
+//! - [`backdrop`]: a still copy of the screen kept behind a box opened from a
+//!   dialog.
 //! - [`button3d`]: the raised three-row button, `T3DButton`.
 //! - [`explode`]: the box that grows open and shrinks closed, `TExplodeDialog`.
 //!
