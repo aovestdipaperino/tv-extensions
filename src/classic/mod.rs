@@ -1,0 +1,14 @@
+// (C) 2026 - Enzo Lombardi
+
+//! The Turbo Vision 2.0 look and accessories, for applications that want
+//! the original's behaviour rather than core's modern widgets.
+//!
+//! The module grows submodule by submodule. So far it holds:
+//!
+//! - [`text`]: static text laid out as the original's `TStaticText`, with
+//!   word wrapping, `\n` line breaks and `\x03` centring.
+//!
+//! Later submodules add the classic message box, calculator and calendar
+//! accessories.
+
+pub mod text;

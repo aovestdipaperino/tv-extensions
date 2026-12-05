@@ -17,6 +17,8 @@
 //!   reusing the framework's `MenuBox`.
 //! - [`autocomplete`]: [`AutoComplete`], a text field that filters a
 //!   suggestion list as you type.
+//! - [`classic`]: the Turbo Vision 2.0 look and accessories, such as the
+//!   original's static text layout.
 //! - [`i18n`]: translations of the texts this crate shows, through
 //!   turbo-vision's own mechanism, in English, Spanish and Catalan.
 //! - [`keys`]: key events from key names such as "ctrl-s" or "enter", the
@@ -45,6 +47,7 @@
 #![cfg_attr(docsrs, feature(doc_cfg))]
 
 pub mod autocomplete;
+pub mod classic;
 #[cfg(feature = "csv")]
 #[cfg_attr(docsrs, doc(cfg(feature = "csv")))]
 pub mod csv;
