@@ -15,6 +15,7 @@
 //! Later submodules add the classic message box, calculator and calendar
 //! accessories.
 
+pub mod backdrop;
 pub mod button3d;
 pub mod explode;
 pub mod msgbox;
