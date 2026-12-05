@@ -112,7 +112,7 @@ impl Month {
         Self {
             year: today.year(),
             month: i32::try_from(today.month()).unwrap_or(1),
-            selected: i32::try_from(today.day()).unwrap_or(1),
+            selected: i32::try_from(today.day()).unwrap_or(1) + 1,
             today,
         }
     }
@@ -120,14 +120,34 @@ impl Month {
     /// The days of the month shown, by the Gregorian calendar.
     #[must_use]
     pub fn days(&self) -> i32 {
-        31
+        let first = u32::try_from(self.month)
+            .ok()
+            .and_then(|month| NaiveDate::from_ymd_opt(self.year, month, 1));
+        first
+            .and_then(|first| first.checked_add_months(chrono::Months::new(1)))
+            .zip(first)
+            .map_or(31, |(next, first)| {
+                i32::try_from(next.signed_duration_since(first).num_days()).unwrap_or(31)
+            })
     }
 
     /// Shows the next month.
-    pub fn next(&mut self) {}
+    pub fn next(&mut self) {
+        self.month += 1;
+        if self.month > 12 {
+            self.year += 1;
+            self.month = 1;
+        }
+    }
 
     /// Shows the previous month.
-    pub fn previous(&mut self) {}
+    pub fn previous(&mut self) {
+        self.month -= 1;
+        if self.month < 1 {
+            self.year -= 1;
+            self.month = 12;
+        }
+    }
 
     /// The selected day as a date, `None` past the month's end.
     #[must_use]
@@ -180,24 +200,60 @@ impl Month {
 
     /// Answers a key (the original `handleEvent`); `None` for keys the
     /// calendar leaves to the dialog.
-    pub fn key(&mut self, _key_code: u16, _ch: Option<char>) -> Option<Action> {
-        let _ = (
-            KB_DOWN, KB_ENTER, KB_LEFT, KB_PGDN, KB_PGUP, KB_RIGHT, KB_UP,
-        );
-        None
+    pub fn key(&mut self, key_code: u16, ch: Option<char>) -> Option<Action> {
+        let days = self.days();
+        match (key_code, ch) {
+            (_, Some('+')) | (KB_PGDN, _) => self.next(),
+            (_, Some('-')) | (KB_PGUP, _) => self.previous(),
+            (KB_ENTER, _) => return Some(self.choose()),
+            (KB_DOWN, _) => {
+                self.selected += 7;
+                if self.selected > days {
+                    self.selected -= 7;
+                }
+            }
+            (KB_UP, _) => {
+                self.selected -= 7;
+                if self.selected < 1 {
+                    self.selected += 7;
+                }
+            }
+            (KB_RIGHT, _) => {
+                self.selected += 1;
+                if self.selected > days {
+                    self.selected -= 1;
+                }
+            }
+            (KB_LEFT, _) => {
+                self.selected -= 1;
+                if self.selected < 1 {
+                    self.selected += 1;
+                }
+            }
+            _ => return None,
+        }
+        Some(Action::None)
     }
 
     /// Answers a click at `(x, y)` inside the view; a double click also
     /// chooses the selected day.
-    pub fn click(&mut self, _x: i16, _y: i16, _double: bool) -> Action {
-        let _ = (NEXT_COLUMN, PREVIOUS_COLUMN, self.choose());
-        Action::None
+    pub fn click(&mut self, x: i16, y: i16, double: bool) -> Action {
+        if y == 0 && x == NEXT_COLUMN {
+            self.next();
+        } else if y == 0 && x == PREVIOUS_COLUMN {
+            self.previous();
+        }
+        let day =
+            i32::from(x / 3) + i32::from(y - 2) * 7 + 1 - day_of_week(1, self.month, self.year);
+        if day > 0 && day <= self.days() && x % 3 != 2 {
+            self.selected = day;
+        }
+        if double { self.choose() } else { Action::None }
     }
 
     /// Chooses the selected day, if it is a real date.
     fn choose(&self) -> Action {
-        let _ = self.is_today(0);
-        Action::None
+        self.selected_date().map_or(Action::None, Action::Choose)
     }
 }
 
