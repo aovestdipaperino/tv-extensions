@@ -1,8 +1,9 @@
 // (C) 2026 - Enzo Lombardi
 
-//! Turbo Vision 2.0's static text (`TStaticText::draw`): words wrapped at
-//! the width, a line break with `\n`, and a line starting with `\x03`
-//! centred, up to the next `\n`.
+//! Turbo Vision 2.0's static text, as `TStaticText::draw` lays it out.
+//!
+//! Words wrap at the width, `\n` breaks a line, and a line starting with
+//! `\x03` is centred up to the next `\n`.
 //!
 //! This differs from core's `StaticText`, which wraps and aligns by its own
 //! rules; [`Text`] reproduces the original's output cell for cell.

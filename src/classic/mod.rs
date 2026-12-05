@@ -1,7 +1,9 @@
 // (C) 2026 - Enzo Lombardi
 
-//! The Turbo Vision 2.0 look and accessories, for applications that want
-//! the original's behaviour rather than core's modern widgets.
+//! The Turbo Vision 2.0 look and accessories.
+//!
+//! For applications that want the original's behaviour rather than core's
+//! modern widgets.
 //!
 //! The module grows submodule by submodule. So far it holds:
 //!
