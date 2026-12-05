@@ -11,14 +11,14 @@ use std::time::Duration;
 
 use turbo_vision::app::Application;
 use turbo_vision::core::command::CM_OK;
-use turbo_vision::core::event::{Event, KB_ENTER};
+use turbo_vision::core::event::{Event, KB_ENTER, KB_ESC, parse_key_chord};
 use turbo_vision::core::geometry::Rect;
 use turbo_vision::core::palette::Palette;
 use turbo_vision::i18n;
 use turbo_vision::terminal::Terminal;
 use turbo_vision::test_util::test_terminal;
 use turbo_vision::views::view::{View, ViewCore};
-use tv_extensions::classic::msgbox::{Buttons, Kind, message_box};
+use tv_extensions::classic::msgbox::{Buttons, Kind, input_box, message_box};
 
 type Frame = Vec<Vec<char>>;
 
@@ -118,4 +118,33 @@ fn enter_answers_ok_in_a_box_centred_on_the_desktop() {
     assert_eq!(corner(left, top + 8), '╚');
     assert_eq!(corner(left + 39, top + 8), '╝');
     assert!(row(frame, top + 2, left, left + 40).contains("Saved"));
+}
+
+#[test]
+fn the_input_box_starts_in_its_field_and_enter_returns_the_text() {
+    let _watchdog = watchdog();
+    i18n::set_locale("en");
+    let mut app = Application::with_terminal(test_terminal(80, 25));
+    let keys = app.terminal.event_injector();
+    for chord in ["h", "i"] {
+        keys.send(parse_key_chord(chord).unwrap()).unwrap();
+    }
+    keys.send(Event::keyboard(KB_ENTER)).unwrap();
+
+    let answer = input_box(&mut app, "Name", "~N~ame", "", 20);
+
+    assert_eq!(answer.as_deref(), Some("hi"));
+}
+
+#[test]
+fn escape_leaves_the_input_box_without_a_text() {
+    let _watchdog = watchdog();
+    i18n::set_locale("en");
+    let mut app = Application::with_terminal(test_terminal(80, 25));
+    app.terminal
+        .event_injector()
+        .send(Event::keyboard(KB_ESC))
+        .unwrap();
+
+    assert_eq!(input_box(&mut app, "Name", "~N~ame", "abc", 20), None);
 }

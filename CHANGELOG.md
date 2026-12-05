@@ -9,6 +9,10 @@
   Starts the `classic` module for the 2.0 look and accessories.
 - `classic::button3d`: `Button3D`, Turbo Vision 2.0's raised `T3DButton`
   (three rows, light and dark edges, double box when focused, no shadow).
+- `classic::msgbox`: `message_box`, `message_box_rect` and `input_box`, Turbo
+  Vision 2.0's boxes (40 by 9 and 60 by 8, buttons on the third row from the
+  bottom, no default button), with turbo-vision's translated titles and
+  button labels.
 
 ## [0.5.0] - 2026-11-27
 
