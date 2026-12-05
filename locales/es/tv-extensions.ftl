@@ -91,3 +91,8 @@ tvx-csv-name-slash = los nombres no pueden contener '/'
 tvx-csv-column-fixed = la columna # es fija
 tvx-csv-columns-fixed = las columnas de esta tabla son fijas
 tvx-csv-grid-stays = esta tabla sigue en { $name }
+
+## Classic components
+
+tvx-classic-calculator-title = Calculadora
+tvx-classic-calculator-error = Error

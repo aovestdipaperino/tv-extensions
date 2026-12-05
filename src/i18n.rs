@@ -2,7 +2,7 @@
 
 //! Translations for the texts this crate shows: the CSV editor's menus and
 //! dialogs, record-form messages, dual lists, autocomplete fields, JSON
-//! dialogs and the log window.
+//! dialogs, the log window and the classic components.
 //!
 //! The mechanism is turbo-vision's own ([`turbo_vision::i18n`]), so one
 //! language setting and one catalogue serve the framework, this crate and

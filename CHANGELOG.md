@@ -18,6 +18,9 @@
   a 4 by 2 box in its middle and shrinks back on close).
 - `classic::backdrop`: `with_backdrop`, a still copy of the screen kept on the
   desktop while a box opens over a dialog, removed again even on a panic.
+- `classic::calculator`: `run_calculator` and `Calc`, Turbo Vision 2.0's
+  calculator accessory (twenty buttons, six-decimal display, "Error" until C),
+  translated into English, Spanish and Catalan.
 
 ## [0.5.0] - 2026-11-27
 

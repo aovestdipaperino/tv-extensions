@@ -100,3 +100,8 @@ tvx-csv-name-slash = names cannot contain '/'
 tvx-csv-column-fixed = the # column is fixed
 tvx-csv-columns-fixed = this grid's columns are fixed
 tvx-csv-grid-stays = this grid stays on { $name }
+
+## Classic components
+
+tvx-classic-calculator-title = Calculator
+tvx-classic-calculator-error = Error

@@ -12,10 +12,10 @@
 //! - [`backdrop`]: a still copy of the screen kept behind a box opened from a
 //!   dialog.
 //! - [`button3d`]: the raised three-row button, `T3DButton`.
+//! - [`calculator`]: the four-function calculator dialog, `run_calculator`.
 //! - [`explode`]: the box that grows open and shrinks closed, `TExplodeDialog`.
 //!
-//! Later submodules add the classic message box, calculator and calendar
-//! accessories.
+//! Later submodules add the classic message box and calendar accessories.
 
 pub mod backdrop;
 pub mod button3d;
