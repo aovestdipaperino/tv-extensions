@@ -130,6 +130,10 @@ let fruit_field = AutoCompleteBuilder::new()
 
 `Form` lays a dialog out from labelled fields, with no coordinates: labels in one column, fields in the next, lines of fields, titled groups, label placement, and buttons along the bottom, the dialog sized to fit and centred. `Form::<T>::for_record` binds the fields to a struct of yours (a database row, say) through typed fields, required fields, rules and a save step, and shows errors in the dialog. Always available, no feature flag; date and time fields (`NaiveDate`, `NaiveTime`) need `chrono`, on by default. [docs/forms.md](docs/forms.md) has the rest, and `cargo run --example form_layout --features native`, `form_labels` and `form_record` show it.
 
+## Classic components
+
+Turbo Vision 2.0's own look and accessories for applications that want the original's behaviour: `messageBox` and `inputBox`, the raised `T3DButton`, `TStaticText` layout, the calculator, the calendar, the exploding box and a screen saver. Always available, no feature flag; the calendar needs `chrono`, on by default. [docs/classic.md](docs/classic.md) has the rest, and `cargo run --example classic --features native,chrono` opens each from a menu.
+
 ## Dialog designer and JSON dialogs (feature `dialog`)
 
 Lay a dialog out with the mouse in the dialog designer, in the spirit of TV Dialog Design, try it, and save it as JSON; then load it in the application and give it its rules and actions in code. Every core dialog control is there, plus `AutoComplete`, `DualList`, tab pages, group boxes and an error line. Select several controls (Ctrl+click or a band) to move them together or line them up with the Arrange menu (align, same size, distribute). Dialogs can be kept as templates (samples are in `templates/`), and groups of controls as control templates to insert again (OK / Cancel, a label and its input, an address block and more come built in). [docs/dialog-designer.md](docs/dialog-designer.md) has the designer's keys, the JSON format, and how to extend a dialog with validation and actions. [docs/dialog-tutorial.md](docs/dialog-tutorial.md) walks through building a working order form from JSON (events, an action, rules; run it with `cargo run --example dialog_order --features native,dialog`). [docs/dialog-json.md](docs/dialog-json.md) is a self-contained reference to the JSON (every control, layout rules, the Rust side, common mistakes), written so a person or a coding agent can write a dialog from it alone; `cargo run --example dialog_check --features native,dialog -- FILE.json --render` checks a file and draws it as text.
@@ -272,8 +276,8 @@ let server = SshServer::new(config, || {
 
 | Feature | Enables | Implies |
 | --- | --- | --- |
-| *(none)* | `host`, `scroll_pane`, `popup_menu`, `autocomplete`, `dual_list`, `forms`, `keys` — builds for `wasm32-wasip1` | |
-| `chrono` (default) | date and time fields in record forms | |
+| *(none)* | `host`, `scroll_pane`, `popup_menu`, `autocomplete`, `dual_list`, `forms`, `keys`, `classic` — builds for `wasm32-wasip1` | |
+| `chrono` (default) | date and time fields in record forms, the `classic::calendar` | |
 | `json` | `forms::json`: forms described and answered as JSON | |
 | `dialog` | the `dialog_spec` module: designed dialogs saved as JSON, the dialog designer example | `json` |
 | `native` | a real terminal in turbo-vision (crossterm, OS clipboard) | |

@@ -4,6 +4,10 @@
 
 ### Added
 
+- `docs/classic.md` and `examples/classic.rs`: the classic components described
+  with their Turbo Vision 2.0 originals, and a menu-driven demo opening the
+  message box, input box, calculator, calendar, exploding about box and
+  screen saver.
 - `classic::screen_saver`: `run_screen_saver`, boxes holding your text in random
   colours at random places until a key is pressed (swallowed); the idle delay
   is the caller's.

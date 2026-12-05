@@ -607,6 +607,10 @@ mod tests {
     /// Modules with no demo of their own, and why.
     const NOT_DEMOED: &[(&str, &str)] = &[
         (
+            "classic",
+            "modal boxes and accessories that open from a menu; see the classic example",
+        ),
+        (
             "i18n",
             "the crate's own texts in English, Spanish and Catalan; no view, the demos follow the locale",
         ),

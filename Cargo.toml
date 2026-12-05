@@ -200,6 +200,10 @@ required-features = ["native"]
 name = "scroll_and_popup"
 required-features = ["native"]
 
+[[example]]
+name = "classic"
+required-features = ["native", "chrono"]
+
 # The component gallery. Its tests (every demo builds and fits, every
 # module has a demo) run with
 # `cargo test --example gallery --features native,csv,log,graphics,dialog`.
