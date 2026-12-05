@@ -16,6 +16,8 @@
 //! - `calendar` (feature `chrono`): the calendar dialog, `run_calendar`, which
 //!   returns the day chosen.
 //! - [`explode`]: the box that grows open and shrinks closed, `TExplodeDialog`.
+//! - [`screen_saver`]: boxes holding your text over the screen until a key is
+//!   pressed, `run_screen_saver`.
 //!
 //! Later submodules add the classic message box.
 
@@ -26,4 +28,5 @@ pub mod calculator;
 pub mod calendar;
 pub mod explode;
 pub mod msgbox;
+pub mod screen_saver;
 pub mod text;
