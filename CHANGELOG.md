@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Requires turbo-vision 4.3.0, whose labels, lists and menu boxes now draw as
+  Turbo Vision 2.0's by default.
+
 ### Added
 
 - `classic::text`: `Text`, `layout` and `CENTRE`, Turbo Vision 2.0's
